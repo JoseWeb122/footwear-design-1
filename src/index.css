@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  --color-espresso: #38251E;
+  --color-dark-roast: #241713;
+  --color-latte: #C9AD91;
+  --color-sand: #E5D4C0;
+  --color-ivory: #F8F4ED;
+  --color-parchment: #F1EAE0;
+  --color-taupe: #A99583;
+  --color-caramel: #A8754E;
+  --color-espresso-muted: #614B40;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  --espresso: #38251E;
+  --dark-roast: #241713;
+  --latte: #C9AD91;
+  --sand: #E5D4C0;
+  --ivory: #F8F4ED;
+  --parchment: #F1EAE0;
+  --taupe: #A99583;
+  --caramel: #A8754E;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--ivory);
+  color: var(--espresso);
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--ivory);
+  color: var(--espresso);
+}
+
+/* Warm editorial photography grading for cohesive Espresso & Latte harmony */
+.editorial-photo {
+  filter: sepia(0.06) saturate(0.92) contrast(1.02);
+}
+
+/* Editorial hairline link hover effect */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.editorial-link-static {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 4px;
+  border-bottom: 1px solid currentColor;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+/* Subtle luxury button fill sweep */
+.btn-espresso {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--espresso);
+  color: var(--ivory);
+  transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.btn-espresso:hover:not(:disabled) {
+  background-color: var(--dark-roast);
+}
+
+.btn-outline-espresso {
+  border: 1px solid var(--espresso);
+  color: var(--espresso);
+  background-color: transparent;
+  transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-outline-espresso:hover:not(:disabled) {
+  background-color: var(--espresso);
+  color: var(--ivory);
+}
+
+/* Custom range slider for price filter */
+input[type="range"].espresso-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: rgba(56, 37, 30, 0.2);
+  outline: none;
+}
+
+input[type="range"].espresso-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #38251E;
+  border: 2px solid #F8F4ED;
+  box-shadow: 0 0 0 1px #38251E;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+input[type="range"].espresso-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].espresso-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #38251E;
+  border: 2px solid #F8F4ED;
+  box-shadow: 0 0 0 1px #38251E;
+  cursor: pointer;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1EAE0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C9AD91;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A99583;
+}
+
+/* Hide scrollbar for horizontal mobile rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
